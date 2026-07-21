@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasmediena | Individualūs baldai pagal užsakymą</title>
+<meta name="description" content="UAB „Rasmediena“ – nestandartinių baldų gamyba pagal individualius užsakymus. Daugiau nei 10 metų patirties, aukšta kokybė ir individualus dizainas.">
+<meta property="og:title" content="Rasmediena | Individualūs baldai pagal užsakymą">
+<meta property="og:description" content="Daugiau nei 10 metų kuriame aukštos kokybės baldus pagal individualius užsakymus.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "UAB „Rasmediena“",
+  "image": "logo.png",
+  "telephone": "+370 699 03414",
+  "email": "rasa.grabeziene@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Verslininkų g. 29",
+    "addressLocality": "Taurai",
+    "postalCode": "LT-72113",
+    "addressCountry": "LT"
+  },
+  "priceRange": "€€€",
+  "areaServed": "LT"
+}
+</script>
+<style>
+:root{
+  --ink:23,17,12; --ink-soft:37,28,21; --ink-line:58,46,36;
+  --paper:246,241,231; --paper-soft:239,232,217;
+  --amber:219,154,60; --amber-bright:240,182,92;
+}
+html.light{
+  --ink:246,241,231; --ink-soft:236,228,211; --ink-line:214,201,176;
+  --paper:26,19,14; --paper-soft:42,32,24;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:rgb(var(--ink)); color:rgba(var(--paper),0.9);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(219,154,60,0.09), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(219,154,60,0.06), transparent 40%);
+  transition:background-color .3s, color .3s;
+}
+h1,h2,h3,.display{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--amber));display:flex;align-items:center;gap:8px;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+.hairline{border-top:1px solid rgba(var(--ink-line),1);}
+a{color:inherit;}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:14px 28px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:background-color .2s,color .2s,border-color .2s;}
+.btn-solid{background:rgb(var(--amber));color:rgb(var(--ink));}
+.btn-solid:hover{background:rgb(var(--amber-bright));}
+.btn-outline{border:1px solid rgba(var(--paper),0.28);color:rgb(var(--paper));background:transparent;}
+.btn-outline:hover{border-color:rgb(var(--amber));color:rgb(var(--amber));}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s,border-color .3s;padding:18px 0;}
+header.scrolled{background:rgba(var(--ink),0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--ink-line),1);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo-group{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-group img{height:36px;width:auto;display:block;}
+.logo-group span{font-size:17px;color:rgb(var(--paper));}
+nav.desktop-nav{display:none;gap:28px;align-items:center;}
+nav.desktop-nav a{font-size:14px;color:rgba(var(--paper),0.75);text-decoration:none;}
+nav.desktop-nav a:hover{color:rgb(var(--amber));}
+.header-right{display:none;align-items:center;gap:14px;}
+.icon-btn{width:38px;height:38px;border-radius:999px;border:1px solid rgba(var(--ink-line),1);background:transparent;color:rgba(var(--paper),0.8);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.icon-btn:hover{border-color:rgb(var(--amber));color:rgb(var(--amber));}
+.mobile-only{display:flex;align-items:center;gap:8px;}
+@media(min-width:960px){
+  nav.desktop-nav{display:flex;}
+  .header-right{display:flex;}
+  .mobile-only{display:none;}
+}
+#mobile-menu{position:fixed;inset:0;background:rgb(var(--ink));z-index:90;display:none;flex-direction:column;padding:20px 0;overflow-y:auto;}
+#mobile-menu.open{display:flex;}
+#mobile-menu .wrap a{display:block;font-size:26px;padding:16px 0;border-bottom:1px solid rgba(var(--ink-line),1);text-decoration:none;color:rgb(var(--paper));font-family:Georgia,serif;}
+
+/* scroll progress */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:rgb(var(--amber));z-index:99;width:0;}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:110px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;overflow:hidden;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease-in-out;}
+.hero-slide.active{opacity:1;animation:heroZoom 8s ease-in-out forwards;}
+@keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(var(--ink),0.55), rgba(var(--ink),0.85) 60%, rgb(var(--ink)));}
+.hero-content{position:relative;z-index:2;}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.08;font-weight:600;color:rgb(var(--paper));max-width:800px;margin:20px 0 0;}
+.hero p{margin-top:20px;max-width:520px;font-size:17px;line-height:1.6;color:rgba(var(--paper),0.7);}
+.hero .cta-row{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+
+/* about */
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:44px;padding-top:28px;}
+.stat-num{font-family:Georgia,serif;font-size:30px;color:rgb(var(--amber));}
+.stat-label{font-size:12px;color:rgba(var(--paper),0.5);margin-top:4px;}
+.ring-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.ring-mark::before,.ring-mark::after{content:"";position:absolute;border-radius:999px;border:1px solid currentColor;opacity:.3;inset:-16px;}
+.ring-mark::after{inset:-30px;opacity:.14;}
+
+/* grid helpers */
+.grid{display:grid;gap:14px;}
+@media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr;} .grid-3{grid-template-columns:1fr 1fr 1fr;}}
+@media(min-width:960px){.grid-5{grid-template-columns:repeat(5,1fr);} .grid-4{grid-template-columns:repeat(4,1fr);}}
+
+/* services / why-us cards */
+.card{position:relative;border-radius:14px;overflow:hidden;min-height:230px;background:rgba(var(--ink-soft),1);}
+.service-card{display:block;width:100%;border:none;padding:0;margin:0;text-align:left;font-family:inherit;cursor:pointer;}
+.service-card:focus-visible{outline:2px solid rgb(var(--amber));outline-offset:3px;}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:transform .6s,opacity .3s;}
+.card:hover img{transform:scale(1.07);opacity:.6;}
+.card-caption{position:absolute;inset:auto 0 0 0;padding:18px;background:linear-gradient(to top, rgba(var(--ink),0.95), transparent);z-index:2;}
+.card-caption h3{font-size:17px;color:rgb(var(--paper));margin:0;}
+.why-card{border:1px solid rgba(var(--ink-line),1);border-radius:14px;padding:26px;background:rgba(var(--ink-soft),0.4);}
+.why-card .num{font-size:12px;color:rgb(var(--amber));}
+.why-card h3{font-size:16px;margin:12px 0 6px;color:rgb(var(--paper));}
+.why-card p{font-size:14px;color:rgba(var(--paper),0.55);margin:0;line-height:1.6;}
+
+
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:120;display:none;align-items:center;justify-content:center;padding:20px;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw;max-height:80vh;border-radius:10px;}
+#lightbox .lb-close, #lightbox .lb-prev, #lightbox .lb-next{position:absolute;width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
+#lightbox .lb-close{top:22px;right:22px;}
+#lightbox .lb-prev{left:16px;top:50%;transform:translateY(-50%);}
+#lightbox .lb-next{right:16px;top:50%;transform:translateY(-50%);}
+
+/* testimonials */
+.t-card{border:1px solid rgba(var(--ink-line),1);border-radius:14px;padding:28px;}
+.t-card p.quote{font-size:15px;color:rgba(var(--paper),0.7);line-height:1.7;margin:14px 0 0;}
+.t-card .who{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(var(--ink-line),1);margin-top:20px;padding-top:16px;}
+.t-avatar{width:38px;height:38px;border-radius:999px;background:rgba(219,154,60,.15);display:flex;align-items:center;justify-content:center;color:rgb(var(--amber));font-family:Georgia,serif;}
+
+/* contact */
+.contact-grid{display:grid;gap:40px;}
+@media(min-width:960px){.contact-grid{grid-template-columns:1fr 1fr;}}
+.field{display:block;font-size:13px;color:rgba(var(--paper),0.6);margin-bottom:16px;}
+.field input,.field textarea,.field select{
+  margin-top:8px;width:100%;border-radius:10px;border:1px solid rgba(var(--ink-line),1);
+  background:transparent;color:rgb(var(--paper));padding:12px 14px;font-size:14px;font-family:inherit;
+}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid rgb(var(--amber));outline-offset:2px;}
+.map-frame{border-radius:14px;overflow:hidden;border:1px solid rgba(var(--ink-line),1);margin-top:24px;}
+
+/* footer */
+footer{background:rgb(var(--ink-soft));padding:56px 0 24px;}
+footer .foot-grid{display:grid;gap:32px;}
+@media(min-width:768px){footer .foot-grid{grid-template-columns:repeat(4,1fr);}}
+.social-icons{display:flex;gap:10px;margin-top:16px;}
+
+/* cookie banner */
+#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:520px;margin-left:auto;border-radius:16px;border:1px solid rgba(var(--ink-line),1);background:rgba(var(--ink-soft),0.97);padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none;}
+#cookie-banner.show{display:block;}
+#cookie-banner p{font-size:13px;color:rgba(var(--paper),0.8);margin:0;}
+#cookie-banner .row{display:flex;gap:10px;margin-top:14px;}
+
+/* back to top */
+#back-to-top{position:fixed;bottom:24px;right:24px;z-index:60;width:46px;height:46px;border-radius:999px;border:1px solid rgba(219,154,60,.4);background:rgb(var(--ink));color:rgb(var(--amber));display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);}
+#back-to-top.show{display:flex;}
+#back-to-top:hover{background:rgb(var(--amber));color:rgb(var(--ink));}
+
+section[id]{scroll-margin-top:90px;}
+::selection{background:#DB9A3C;color:#17110C;}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<header id="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo-group">
+      <img src="logo.png" alt="Rasmediena logotipas">
+      <span class="display">Rasmediena</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#apie">Apie mus</a>
+      <a href="#paslaugos">Paslaugos</a>
+      <a href="#kontaktai">Kontaktai</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-toggle" aria-label="Perjungti temą">◐</button>
+      <a href="tel:+37069903414" class="btn btn-outline" style="padding:10px 20px;font-size:13px;">+370 699 03414</a>
+    </div>
+    <div class="mobile-only">
+      <button class="icon-btn" id="theme-toggle-mobile" aria-label="Perjungti temą">◐</button>
+      <button class="icon-btn" id="menu-open" aria-label="Atverti meniu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;">
+    <span class="display" style="font-size:18px;">Rasmediena</span>
+    <button class="icon-btn" id="menu-close" aria-label="Uždaryti meniu">✕</button>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <a href="#apie">Apie mus</a>
+    <a href="#paslaugos">Paslaugos</a>
+    <a href="#kontaktai">Kontaktai</a>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg" id="hero-slideshow">
+    <div class="hero-slide active" style="background-image:url('hero-1.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('hero-2.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('hero-3.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('hero-4.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('hero-5.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('hero-6.jpg');"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow reveal in-view">UAB „Rasmediena“</p>
+    <h1 class="reveal in-view">Individualūs baldai, sukurti Jūsų namams.</h1>
+    <p class="reveal in-view">Daugiau nei 10 metų kuriame aukštos kokybės baldus pagal individualius užsakymus.</p>
+    <div class="cta-row reveal in-view">
+      <a href="#paslaugos" class="btn btn-solid">Peržiūrėti paslaugas →</a>
+      <a href="#kontaktai" class="btn btn-outline">Gauti pasiūlymą</a>
+    </div>
+  </div>
+</section>
+
+<section id="apie" class="hairline" style="padding:100px 0;">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px;">
+      <p class="eyebrow">Apie įmonę</p>
+      <h2 class="display" style="font-size:clamp(28px,4vw,40px);margin:14px 0 0;color:rgb(var(--paper));">Apie mus</h2>
+      <p style="margin-top:20px;font-size:15px;color:rgba(var(--paper),0.65);line-height:1.75;">UAB „Rasmediena“ jau daugiau nei 10 metų gamina virtuvės kampus, kėdes ir virtuvės stalus pagal turimus pavyzdžius bei klientų pasirinktus dizainus, spalvas ir medžiagas. Per šį laiką sukaupėme patirtį, leidžiančią pasiūlyti sprendimus, kurie dera prie kiekvieno kliento poreikių, interjero ir biudžeto.</p>
+      <p style="margin-top:16px;font-size:15px;color:rgba(var(--paper),0.65);line-height:1.75;">Kiekvieną projektą pradedame nuo kliento poreikių išsiaiškinimo. Remdamiesi ilgamete patirtimi ir šiuolaikinėmis dizaino tendencijomis, kuriame baldus, kurie pasižymi funkcionalumu, ilgaamžiškumu ir estetika.</p>
+      <p style="margin-top:16px;font-size:15px;color:rgba(var(--paper),0.65);line-height:1.75;">Gamyboje naudojame tik aukštos kokybės MDP, MDF plokštes bei natūralią medieną, atitinkančią ISO standartus. Taip pat naudojame medžio masyvą ir kitas kokybiškas medžiagas.</p>
+      <p style="margin-top:16px;font-size:15px;color:rgba(var(--paper),0.65);line-height:1.75;">Platus spalvų ir medžiagų pasirinkimas leidžia pritaikyti baldus tiek moderniam, tiek klasikiniam interjerui. Kiekvienas baldas projektuojamas individualiai pagal kliento poreikius ir finansines galimybes.</p>
+      <div class="stats hairline">
+        <div><div class="stat-num">10+</div><div class="stat-label">metų patirties</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paslaugos" class="hairline" style="padding:100px 0;">
+  <div class="wrap">
+    <div class="reveal" style="max-width:600px;">
+      <p class="eyebrow">Paslaugos</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:36px;">
+
+      <button type="button" class="card reveal service-card" data-title="Virtuvės stalai" data-photos='["stalas-i.jpg","stalas-j.jpg","stalas-a.jpg","stalas-b.jpg","stalas-c.jpg","stalas-d.jpg","stalas-e.jpg","stalas-f.jpg","stalas-g.jpg","stalas-h.jpg"]'>
+        <img src="stalas-i.jpg" alt="Virtuvės stalai" loading="lazy">
+        <div class="card-caption"><h3>Virtuvės stalai</h3></div>
+      </button>
+
+      <button type="button" class="card reveal service-card" data-title="Kėdės" data-photos='["kedes-2.jpg","kedes-1.jpg"]'>
+        <img src="kedes-2.jpg" alt="Kėdės" loading="lazy">
+        <div class="card-caption"><h3>Kėdės</h3></div>
+      </button>
+
+      <button type="button" class="card reveal service-card" data-title="Virtuvės kampai" data-photos='["virtuves-kampas-3.jpg"]'>
+        <img src="virtuves-kampas-3.jpg" alt="Virtuvės kampai" loading="lazy">
+        <div class="card-caption"><h3>Virtuvės kampai</h3></div>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<section id="kontaktai" class="hairline" style="padding:100px 0;">
+  <div class="wrap">
+    <p class="eyebrow reveal">Kontaktai</p>
+    <div class="contact-grid" style="margin-top:36px;">
+      <div class="reveal">
+        <p style="font-size:13px;color:rgba(var(--paper),0.5);">Adresas</p>
+        <p style="margin-top:4px;">Verslininkų g. 29, Taurai, LT-72113, Lietuva</p>
+        <p style="font-size:13px;color:rgba(var(--paper),0.5);margin-top:20px;">Telefonas</p>
+        <p style="margin-top:4px;"><a href="tel:+37069903414" style="text-decoration:none;">+370 699 03414</a></p>
+        <p style="font-size:13px;color:rgba(var(--paper),0.5);margin-top:20px;">El. paštas</p>
+        <p style="margin-top:4px;"><a href="mailto:rasa.grabeziene@gmail.com" style="text-decoration:none;">rasa.grabeziene@gmail.com</a></p>
+        <p style="font-size:13px;color:rgba(var(--paper),0.5);margin-top:20px;">Darbo laikas</p>
+        <p style="margin-top:4px;font-size:14px;">Pirmadienis – Penktadienis: 8:00–17:00<br>Šeštadienis: iš anksto susitarus<br>Sekmadienis: nedirbame</p>
+        <div class="map-frame">
+          <iframe title="Rasmediena žemėlapyje" width="100%" height="260" style="border:0;display:block;" loading="lazy" src="https://www.google.com/maps?q=Verslininkų+g.+29,+Taurai,+LT-72113,+Lietuva&output=embed"></iframe>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contact-form">
+          <div class="grid grid-2">
+            <label class="field">Vardas *
+              <input type="text" name="name" required>
+            </label>
+            <label class="field">Telefonas *
+              <input type="tel" name="phone" required>
+            </label>
+          </div>
+          <label class="field">El. paštas *
+            <input type="email" name="email" required>
+          </label>
+          <label class="field">Paslauga
+            <select name="service">
+              <option value="">Pasirinkite paslaugą</option>
+              <option>Virtuvės baldai</option>
+              <option>Spintos</option>
+              <option>Drabužinės</option>
+              <option>Vonios baldai</option>
+              <option>Svetainės baldai</option>
+              <option>Biuro baldai</option>
+              <option>Kita</option>
+            </select>
+          </label>
+          <label class="field">Žinutė *
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-solid" style="width:100%;">Siųsti žinutę</button>
+          <p style="font-size:12px;color:rgba(var(--paper),0.45);margin-top:12px;">Paspaudus mygtuką, atsivers jūsų pašto programa su iš anksto užpildyta žinute į rasa.grabeziene@gmail.com</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="hairline">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="logo-group"><img src="logo.png" alt="Rasmediena"><span class="display" style="font-size:17px;">Rasmediena</span></a>
+      <p style="margin-top:14px;font-size:13px;color:rgba(var(--paper),0.55);max-width:240px;line-height:1.6;">Nestandartiniai baldai pagal individualius užsakymus — daugiau nei 10 metų patirties.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/1GHNtggyZd/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Facebook" class="icon-btn" style="text-decoration:none;">f</a>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Greitos nuorodos</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;">
+        <a href="#apie" style="text-decoration:none;color:rgba(var(--paper),0.7);">Apie mus</a>
+        <a href="#paslaugos" style="text-decoration:none;color:rgba(var(--paper),0.7);">Paslaugos</a>
+        <a href="#kontaktai" style="text-decoration:none;color:rgba(var(--paper),0.7);">Kontaktai</a>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Kontaktai</p>
+      <p style="margin-top:14px;font-size:14px;color:rgba(var(--paper),0.7);line-height:1.8;">Verslininkų g. 29, Taurai, LT-72113<br>+370 699 03414<br>rasa.grabeziene@gmail.com</p>
+    </div>
+    <div>
+      <p class="eyebrow">Darbo laikas</p>
+      <p style="margin-top:14px;font-size:13px;color:rgba(var(--paper),0.6);line-height:1.9;">Pr–Pn: 8:00–17:00<br>Št: susitarus<br>Sk: nedirbame</p>
+    </div>
+  </div>
+  <div class="wrap hairline" style="margin-top:36px;padding-top:18px;font-size:12px;color:rgba(var(--paper),0.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <span>© 2026 UAB „Rasmediena“. Visos teisės saugomos.</span>
+    <span><a href="privatumo-politika.html" style="color:inherit;">Privatumo politika</a> · <a href="slapuku-politika.html" style="color:inherit;">Slapukų politika</a></span>
+  </div>
+</footer>
+
+<div id="cookie-banner">
+  <p>Naudojame slapukus, kad svetainė veiktų sklandžiai. Daugiau: <a href="slapuku-politika.html" style="color:rgb(var(--amber));">slapukų politika</a>.</p>
+  <div class="row">
+    <button class="btn btn-solid" id="cookie-accept" style="flex:1;">Sutinku</button>
+    <button class="btn btn-outline" id="cookie-decline" style="flex:1;">Atsisakyti</button>
+  </div>
+</div>
+
+<button id="back-to-top" aria-label="Grįžti į viršų">↑</button>
+
+<div id="lightbox">
+  <button class="lb-close" id="lb-close">✕</button>
+  <button class="lb-prev" id="lb-prev">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-next" id="lb-next">›</button>
+</div>
+
+<script>
+// hero slideshow
+(function heroSlideshow(){
+  const slides = document.querySelectorAll('#hero-slideshow .hero-slide');
+  if(!slides.length) return;
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 5000);
+})();
+
+// header scroll state
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 24);
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 800);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('scroll-progress').style.width = (h>0 ? (window.scrollY/h*100) : 0) + '%';
+}, {passive:true});
+
+// mobile menu
+document.getElementById('menu-open').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+function closeMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('menu-close').addEventListener('click', closeMenu);
+document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+// theme toggle
+function applyTheme(t){
+  document.documentElement.classList.toggle('light', t === 'light');
+  try{ localStorage.setItem('rasmediena-theme', t); }catch(e){}
+}
+(function initTheme(){
+  let saved = 'dark';
+  try{ saved = localStorage.getItem('rasmediena-theme') || 'dark'; }catch(e){}
+  applyTheme(saved);
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.contains('light');
+  applyTheme(isLight ? 'dark' : 'light');
+}
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+}, {threshold:0.15, rootMargin:'-40px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// service card photo lightbox
+let currentPhotos = [];
+let currentIndex = 0;
+let currentTitle = '';
+function openServiceLightbox(card){
+  currentPhotos = JSON.parse(card.dataset.photos);
+  currentTitle = card.dataset.title;
+  currentIndex = 0;
+  showLightbox();
+}
+function showLightbox(){
+  const src = currentPhotos[currentIndex];
+  if(!src) return;
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-img').alt = currentTitle;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('click', () => openServiceLightbox(card));
+});
+document.getElementById('lb-close').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox').addEventListener('click', (e) => { if(e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open'); });
+document.getElementById('lb-prev').addEventListener('click', () => { currentIndex = (currentIndex - 1 + currentPhotos.length) % currentPhotos.length; showLightbox(); });
+document.getElementById('lb-next').addEventListener('click', () => { currentIndex = (currentIndex + 1) % currentPhotos.length; showLightbox(); });
+
+// back to top
+document.getElementById('back-to-top').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// cookie banner
+(function initCookie(){
+  let consent = null;
+  try{ consent = localStorage.getItem('rasmediena-cookie-consent'); }catch(e){}
+  if(!consent) document.getElementById('cookie-banner').classList.add('show');
+})();
+function decideCookie(v){
+  try{ localStorage.setItem('rasmediena-cookie-consent', v); }catch(e){}
+  document.getElementById('cookie-banner').classList.remove('show');
+}
+document.getElementById('cookie-accept').addEventListener('click', () => decideCookie('accepted'));
+document.getElementById('cookie-decline').addEventListener('click', () => decideCookie('declined'));
+
+// contact form -> mailto
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const name = f.name.value, phone = f.phone.value, email = f.email.value, service = f.service.value, message = f.message.value;
+  const subject = encodeURIComponent('Užklausa iš svetainės — ' + name);
+  const body = encodeURIComponent(
+    'Vardas: ' + name + '\n' +
+    'Telefonas: ' + phone + '\n' +
+    'El. paštas: ' + email + '\n' +
+    'Paslauga: ' + (service || '-') + '\n\n' +
+    'Žinutė:\n' + message
+  );
+  window.location.href = 'mailto:rasa.grabeziene@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
